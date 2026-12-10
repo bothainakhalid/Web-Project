@@ -15,9 +15,9 @@ const registerUser = async (req, res) => {
     const cleanPassword = password;
     const requiredError = validateRequired(
         {
-            username: cleanedUsername,
-            email: cleanedEmail,
-            password: cleanedPassword,
+            username: cleanUsername,
+            email: cleanEmail,
+            password: cleanPassword,
         },
         ['username', 'email', 'password']
     );
@@ -69,6 +69,64 @@ const registerUser = async (req, res) => {
         }
         return res.status(500).json({
             message:'Registration error'
+        });
+    }
+}
+
+const loginUser = async (req, res) => {
+    const { email, password } = req.body;
+    const cleanEmail = sanitizeInput(email);
+    if (!cleanEmail || !password) {
+        return res.status(400).json({
+            message: 'Please provide both email and password'
+        });
+    }
+    const query = `
+    SELECT * FROM USERS WHERE EMAIL = ?
+    `;
+    try {
+        const [users] = await db.query(query, [
+            cleanEmail
+        ]);
+        if (users.length === 0) {
+            return res.status(401).json({
+                message: 'Invalid email or password'
+            });
+        }
+        const user = users[0];
+        const isMatch = await bcrypt.compare(
+            password, 
+            user.PASSWORD
+        );
+        if (!isMatch) {
+            return res.status(401).json({
+                message: 'Invalid email or password'
+            });
+        }
+        if (user.BANNED) {
+            return res.status(403).json({
+                message: 'This account has been banned'
+            });
+        }
+        const token = signToken(user.ID, user.ROLE);
+        res.cookie('jwt', token, {
+            httpOnly: true,
+            secure: false,
+            sameSite: 'lax',
+            maxAge: 60*60*1000
+        });
+        return res.status(200).json({
+            message: 'User logged in successfully',
+            user: {
+                id: user.ID,
+                username: user.USERNAME,
+                email: user.EMAIL,
+                role: user.ROLE
+            }
+        });
+    } catch (error) {
+        return res.status(500).json({
+            message: 'Login error'
         });
     }
 }
