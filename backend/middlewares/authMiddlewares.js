@@ -1,5 +1,5 @@
 const jwt = require('jsonwebtoken');
-const { db } = require('../db');
+const {db} = require('../db');
 const verifyToken = async (req, res, next) => {
     const token = req.cookies.jwt;
     if (!token) {

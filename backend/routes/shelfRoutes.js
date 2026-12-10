@@ -8,11 +8,11 @@ const {
     getStats
 } = require('../controllers/shelfController'); 
 
-const { verifyToken} = require('../middlewares/authMiddlewares');
+const {verifyToken} = require('../middlewares/authMiddlewares');
 
 const shelfRouter = express.Router();
 
-shelfRouter.get('/', verifyToken, getMyShelf); 
+shelfRouter.get('/', verifyToken, getShelf); 
 shelfRouter.post('/', verifyToken, addToShelf);
 shelfRouter.get('/stats', verifyToken, getStats); 
 shelfRouter.put('/goal', verifyToken, setReadingGoal); 
