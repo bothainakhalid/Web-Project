@@ -130,3 +130,18 @@ const loginUser = async (req, res) => {
         });
     }
 }
+const logoutUser = (req, res) => {
+    res.clearCookie('jwt', {
+        httpOnly: true,
+        secure: false,
+        sameSite: 'lax',
+    });
+    return res.status(200).json({
+        message: 'User logged out successfully'
+    });
+}
+module.exports = {
+    registerUser,
+    loginUser,
+    logoutUser
+};
