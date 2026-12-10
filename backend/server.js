@@ -24,7 +24,7 @@ async function startServer() {
         });
     } catch (error) {
         console.error('Error starting the server:', error);
-        process.exitcode = 1;
+        process.exitCode = 1;
         await db.end();
     }
 }
