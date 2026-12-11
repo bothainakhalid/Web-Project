@@ -1,0 +1,67 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+
+    <title>ReadTrail | Track Your Reading</title> 
+
+    <link rel="stylesheet" href="style.css"> 
+</head>
+
+<body> 
+    <nav class="navbar"> 
+        <h2>Read<span>Trail</span></h2> 
+        <div class="nav-links"> 
+            <a href="#books">Explore Books</a> 
+            <a href="shelves.html">My Shelves</a> 
+            <a href="login.html">Login</a> 
+            <a href="signup.html">Sign Up</a> 
+            <a href="home.html">My Account</a> 
+        </div>
+    </nav>
+
+    <header class="hero"> 
+        <h1>Track Every Page You Read</h1> 
+
+        <p> 
+            Browse books, build your shelves, set a reading goal and review what you read.
+        </p>
+
+        <a href="#books" class="hero-btn">Explore Now</a> 
+    </header>
+
+    <section id="books" class="books-section"> 
+
+        <h2>Our Books</h2> 
+
+        <p class="section-description"> 
+            Search by title or author, or filter by genre.
+        </p>
+
+        <div class="search-bar"> 
+            <input type="text" id="searchInput" placeholder="Title or author"> 
+            <input type="text" id="genreInput" placeholder="Genre (optional)"> 
+            <button onclick="getBooks()">Search Books</button> 
+        </div>
+
+        <div id="result" class="books-container"> 
+
+            <p class="placeholder"> 
+                Click "Search Books" to see our books.
+            </p>
+
+        </div>
+
+    </section>
+
+    <footer> 
+        <p>&copy; 2026 ReadTrail. All rights reserved.</p> 
+    </footer>
+
+    <script src="config.js"></script> 
+    <script src="script.js"></script> 
+
+</body>
+</html>
