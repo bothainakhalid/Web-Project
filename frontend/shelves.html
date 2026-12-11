@@ -1,0 +1,51 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>My Shelves | ReadTrail</title> 
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body> 
+    <nav class="navbar"> 
+        <h2>Read<span>Trail</span></h2> 
+        <div class="nav-links"> 
+            <a href="index.html">Explore Books</a>
+            <a href="shelves.html">My Shelves</a> 
+            <a href="login.html">Login</a>
+            <a href="signup.html">Sign Up</a> 
+            <a href="home.html">My Account</a> 
+        </div>
+    </nav>
+
+    <section class="books-section"> 
+        <h2>My Reading</h2> 
+        <div class="wide-card"> 
+            <h3>This Year</h3> 
+            <p id="statsText">Loading...</p> 
+            <div class="progress"><div class="progress-fill" id="goalBar" style="width:0%"></div></div> 
+            <input type="number" id="goalInput" min="0" placeholder="Books to read this year"> 
+            <button onclick="saveGoal()">Save Goal</button> 
+            <p id="goalMsg"></p> 
+        </div>
+
+        <div class="search-bar">
+            <button onclick="loadShelf('')">All</button> 
+            <button onclick="loadShelf('want')">Want to Read</button> 
+            <button onclick="loadShelf('reading')">Reading</button> 
+            <button onclick="loadShelf('read')">Read</button> 
+        </div>
+
+        <div id="result" class="books-container"> 
+            <p class="placeholder">Loading your shelves...</p> 
+        </div>
+    </section>
+
+    <footer> 
+        <p>&copy; 2026 ReadTrail. All rights reserved.</p> 
+    </footer>
+
+    <script src="config.js"></script> 
+    <script src="shelves.js"></script> 
+</body>
+</html>
