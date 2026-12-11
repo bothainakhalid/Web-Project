@@ -1,0 +1,64 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Book | ReadTrail</title> 
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body> 
+    <nav class="navbar"> 
+        <h2>Read<span>Trail</span></h2> 
+        <div class="nav-links"> 
+            <a href="index.html">Explore Books</a> 
+            <a href="shelves.html">My Shelves</a> 
+            <a href="login.html">Login</a> 
+            <a href="signup.html">Sign Up</a> 
+            <a href="home.html">My Account</a>
+        </div>
+    </nav>
+
+    <div class="wide-card" id="bookInfo"> 
+        <p class="placeholder">Loading book...</p> 
+    </div>
+
+    <div class="wide-card" id="memberArea" style="display:none"> 
+        <h3>Add to a shelf</h3> 
+        <select id="shelfStatus"> 
+            <option value="want">Want to Read</option> 
+            <option value="reading">Reading</option> 
+            <option value="read">Read</option>
+        </select>
+        <button onclick="addToShelf()">Add to Shelf</button>
+        <p id="shelfMsg"></p> 
+
+        <hr style="margin: 20px 0"> 
+
+        <h3 id="reviewTitle">Write a review</h3> 
+        <select id="reviewRating"> 
+            <option value="5">5 - Excellent</option> 
+            <option value="4">4 - Good</option> 
+            <option value="3">3 - Okay</option> 
+            <option value="2">2 - Poor</option> 
+            <option value="1">1 - Bad</option> 
+        </select>
+        <br><br> 
+        <textarea id="reviewComment" rows="3" style="width:100%" placeholder="Your review"></textarea> 
+        <br><br> 
+        <button onclick="saveReview()">Save Review</button> 
+        <p id="reviewMsg"></p> 
+    </div>
+
+    <div class="wide-card" id="guestArea"> 
+        <p>Please <a href="login.html">log in</a> or <a href="signup.html">sign up</a> to add this book to a shelf or write a review.</p> 
+    </div>
+
+    <div class="wide-card"> 
+        <h3>Reviews</h3> 
+        <div id="reviewsList"></div> 
+    </div>
+
+    <script src="config.js"></script> 
+    <script src="book.js"></script> 
+</body>
+</html>
