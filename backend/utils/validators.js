@@ -1,4 +1,4 @@
-const sanitizaInput = (value) => {
+const sanitizeInput = (value) => {
     if (typeof value !== 'string') return '';
     return value.trim().toLowerCase();
 };
@@ -10,7 +10,7 @@ const isValidEmail = (email) => {
 const isStrongPassword = (password) => {
     if (typeof password !== 'string') return false;
     const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/;
-    return passRegex.test(password);
+    return passwordRegex.test(password);
 };
  
 const validateRequired = (fields, requiredKeys) => {
@@ -37,7 +37,7 @@ const validatePassword = (password) => {
 }
 
 module.exports = {
-    sanitizaInput,
+    sanitizeInput,
     isValidEmail,
     isStrongPassword,
     validateRequired,
