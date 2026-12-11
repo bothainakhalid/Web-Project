@@ -1,0 +1,108 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+  <meta charset="UTF-8" /> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /> 
+  <title>Home</title> 
+  <link rel="stylesheet" href="style.css" /> 
+</head>
+<body> 
+<div class="container"> 
+  <div class="form-card home-card"> 
+    <h2 id="welcomeText">Loading...</h2> 
+    <p id="roleText" class="section-description"></p> 
+
+    <button onclick="window.location.href='index.html#books'">Browse Books</button> 
+    <button onclick="window.location.href='shelves.html'">My Shelves</button> 
+    <button id="adminBtn" style="display:none" onclick="window.location.href='admin.html'">Admin Panel</button> 
+    <button id="logoutBtn" style="display:none">Logout</button> 
+
+    <hr style="margin: 25px 0"> 
+
+    <h3>Update Profile</h3> 
+    <p class="section-description">Leave a box empty to keep it the same.</p> 
+    <form id="profileForm" novalidate> 
+      <div class="input-group"> 
+        <input type="text" id="newName" placeholder="New name" /> 
+      </div>
+      <div class="input-group"> 
+        <input type="email" id="newEmail" placeholder="New email" /> 
+      </div>
+      <div class="input-group"> 
+        <input type="password" id="newPassword" placeholder="New password" /> 
+      </div>
+      <button type="submit">Save Changes</button> 
+      <p id="profileMsg"></p> 
+    </form>
+  </div>
+</div>
+
+<script src="config.js"></script> 
+<script>
+  const welcomeText = document.getElementById("welcomeText"); 
+  const roleText = document.getElementById("roleText"); 
+  const logoutBtn = document.getElementById("logoutBtn"); 
+  const adminBtn = document.getElementById("adminBtn"); 
+  const profileMsg = document.getElementById("profileMsg"); 
+
+  async function loadUser() { 
+    try { 
+      const res = await fetch(`${API}/auth/me`, { 
+        method: "GET", 
+        credentials: "include" 
+      });
+
+      if (res.status === 401 || res.status === 403) { 
+        window.location.href = "login.html"; 
+        return; 
+      }
+
+      const data = await res.json(); 
+      console.log(data); 
+      welcomeText.textContent = "Welcome " + data.user.USERNAME;
+      roleText.textContent = data.user.EMAIL + " (" + data.user.ROLE + ")"; 
+      logoutBtn.style.display = "inline-block"; 
+      if (data.user.ROLE === "admin") adminBtn.style.display = "inline-block"; 
+    } catch (err) { 
+      welcomeText.textContent = "Cannot connect to server"; 
+    }
+  }
+
+  logoutBtn.addEventListener("click", async () => { 
+    await fetch(`${API}/auth/logout`, { method: "POST", credentials: "include" }); 
+    window.location.href = "login.html"; 
+  });
+
+  document.getElementById("profileForm").addEventListener("submit", async (e) => { 
+    e.preventDefault(); 
+
+    const body = {}; 
+    const name = document.getElementById("newName").value.trim(); 
+    const email = document.getElementById("newEmail").value.trim(); 
+    const password = document.getElementById("newPassword").value; 
+    if (name) body.username = name; 
+    if (email) body.email = email; 
+    if (password) body.password = password; 
+
+    try { // catch network errors
+      const res = await fetch(`${API}/users/me`, { 
+        method: "PUT", 
+        headers: { "Content-Type": "application/json" }, 
+        credentials: "include", 
+        body: JSON.stringify(body) 
+      });
+      const data = await res.json().catch(() => ({})); 
+
+      profileMsg.className = res.ok ? "success" : "error";
+      profileMsg.textContent = data.message || "Something went wrong";
+      if (res.ok) loadUser(); 
+    } catch (err) { 
+      profileMsg.className = "error"; 
+      profileMsg.textContent = "Could not connect to server.";
+    }
+  });
+
+  loadUser(); 
+</script>
+</body>
+</html>
