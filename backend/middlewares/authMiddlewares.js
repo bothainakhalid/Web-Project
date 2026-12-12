@@ -9,7 +9,9 @@ const verifyToken = async (req, res, next) => {
     }
     try {
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
+        console.log(decoded);
         const [rows] = await db.query("SELECT BANNED FROM USERS WHERE ID = ?", [decoded.id]);
+        console.log(rows);
         if (rows.length === 0 || rows[0].BANNED) {
             return res.status(403).json({
                 message: "Account not allowed"

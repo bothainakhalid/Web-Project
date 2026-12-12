@@ -1,0 +1,44 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Admin | ReadTrail</title> 
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body> 
+
+    <nav class="navbar"> 
+        <h2>Read<span>Trail</span> Admin</h2> 
+        <div class="nav-links"> 
+            <a href="index.html">Explore Books</a> 
+            <a href="home.html">My Account</a> 
+        </div>
+    </nav>
+
+    <section class="books-section"> 
+
+        <div class="wide-card"> 
+            <h2 id="bookFormTitle">Add a Book</h2> 
+            <div class="input-group"><input type="text" id="bookTitle" placeholder="Title"></div> 
+            <div class="input-group"><input type="text" id="bookAuthor" placeholder="Author"></div> 
+            <div class="input-group"><input type="text" id="bookGenre" placeholder="Genre"></div> 
+            <div class="input-group"><input type="number" id="bookPages" min="1" placeholder="Total pages"></div> 
+            <div class="input-group"><textarea id="bookDescription" rows="3" placeholder="Description"></textarea></div> 
+            <button onclick="saveBook()">Save Book</button> 
+            <button onclick="resetBookForm()">Clear</button> 
+            <p id="bookMsg"></p> 
+        </div>
+
+        <h2>All Books</h2> 
+        <div id="booksList" class="books-container"></div> 
+
+        <h2>All Users</h2> 
+        <div id="usersList" class="books-container"></div> 
+
+    </section>
+
+    <script src="config.js"></script> 
+    <script src="admin.js"></script> 
+</body>
+</html>

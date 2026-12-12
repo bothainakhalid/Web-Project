@@ -6,7 +6,7 @@ const getShelf = async (req, res) => {
         const params = [req.user.id];
         let query = `SELECT s.BOOK_ID, b.TITLE, b.AUTHOR, b.TOTAL_PAGES, s.STATUS, s.PAGES_READ
             FROM SHELF AS s 
-            INNERJOIN BOOKS b ON s.BOOK_ID = b.ID 
+            INNER JOIN BOOKS b ON s.BOOK_ID = b.ID 
             WHERE s.USER_ID = ?`; 
         
         if (req.query.status) {
@@ -21,6 +21,7 @@ const getShelf = async (req, res) => {
             data: rows
         });
     } catch (error) {
+        console.log(error);
         return res.status(500).json({
             message: 'Database error',
         });
@@ -67,7 +68,7 @@ const updateShelf = async (req, res) => {
         });
     }
     try {
-        const query = `SELECT s.*, b.TOTAL_PAGES FROM SHELVES AS s
+        const query = `SELECT s.ID AS shelfId, s.*, b.TOTAL_PAGES FROM SHELF AS s
             INNER JOIN BOOKS AS b ON s.BOOK_ID = b.ID
             WHERE s.USER_ID = ? AND s.BOOK_ID =?`;
         const [rows] = await db.query(query,[req.user.id,bookId]);
@@ -90,8 +91,8 @@ const updateShelf = async (req, res) => {
         if (newStatus === 'read') pages = entry.TOTAL_PAGES;
 
         await db.query(
-            `UPDATE SHELVES SET STATUS = ?, PAGES_READ =? , WHERE ID =?`,
-            [newStatus,pages, entry.id]
+            `UPDATE SHELF SET STATUS = ?, PAGES_READ =? WHERE ID =?`,
+            [newStatus,pages, entry.shelfId]
         );
 
         return res.status(200).json({
@@ -100,6 +101,7 @@ const updateShelf = async (req, res) => {
             pagesRead: pages
         })
     } catch (error) {
+        console.log(error);
         return res.status(500).json({
             message:"Database error"
         })
@@ -109,7 +111,7 @@ const updateShelf = async (req, res) => {
 const removeFromShelf = async (req,res) =>{
     const bookId = Number(req.params.bookId);
     try{
-        const query = `DELETE FROM SHELVES WHERE USER_ID = ? AND BOOK_ID=?`;
+        const query = `DELETE FROM SHELF WHERE USER_ID = ? AND BOOK_ID=?`;
         const [result] = await db.query(query,[req.user.id, bookId]);
 
         if (result.affectedRows ===0){
@@ -138,7 +140,7 @@ const setReadingGoal = async (req,res)=>{
         });
     }
     try {
-        await db.query(`UPDATE USERS SET READING_GOAL = ? WHERE ID ?`,[goal,req.user.id]);
+        await db.query(`UPDATE USERS SET READING_GOAL = ? WHERE ID = ?`,[goal,req.user.id]);
 
         return res.status(200).json({
             message:"Reading goal saved"
@@ -152,7 +154,7 @@ const setReadingGoal = async (req,res)=>{
 const getStats = async (req, res) => {
     try { 
         const statsQuery = `SELECT COUNT(*) AS BOOKS_FINISHED, COALESCE(SUM(b.TOTAL_PAGES), 0) AS PAGES_READ
-            FROM SHELVES AS s
+            FROM SHELF AS s
             INNER JOIN BOOKS AS b ON s.BOOK_ID = b.ID
             WHERE s.USER_ID = ? AND s.STATUS = 'read'`;
         const [stats] = await db.query(statsQuery, [req.user.id]); 
@@ -166,6 +168,7 @@ const getStats = async (req, res) => {
             }
         });
     } catch (error) { 
+        console.log(error);
         return res.status(500).json({ 
             message: "Database error"
         });
